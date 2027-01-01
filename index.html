@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite de Casamento | Mayara &amp; Alexandre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <audio id="bg-music" src="assets/musica.mp3" loop preload="auto"></audio>
+
+  <button id="music-toggle" class="floating-btn music-btn" aria-label="Tocar ou pausar música" title="Música ambiente">
+    🎵
+  </button>
+
+  <!-- TELA 1: CAPA / ENVELOPE -->
+  <section id="envelope-screen" class="screen active">
+    <div class="cover-card">
+      <div class="double-border"></div>
+
+      <header class="cover-header">
+        <div class="monogram-badge">M &amp; A</div>
+        <h1 class="cover-title">CELEBRAÇÃO</h1>
+        <p id="guest-greeting" class="subtitle">Seja bem-vindo ao nosso convite digital</p>
+      </header>
+
+      <div class="envelope-stage">
+        <img src="assets/images/arco-de-flores.png" alt="" class="envelope-floral-frame" aria-hidden="true" />
+
+        <div class="envelope-wrapper" id="envelope">
+          <div class="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+            <button id="open-seal-btn" class="wax-seal wax-seal-img" type="button" aria-label="Abrir convite">
+              <img src="assets/images/selo.png" alt="Selo M &amp; A" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="cover-footer">
+        <button id="open-btn" class="cta-btn" type="button">
+          Abrir convite <span class="btn-arrow">➔</span>
+        </button>
+        <p class="helper-text">Clique para abrir o convite e confirmar sua presença</p>
+        <span class="year-tag">2027 • Mayara &amp; Alexandre</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- TELA 2: CONVITE DO CONVIDADO -->
+  <main id="invite-screen" class="screen hidden">
+    <div class="invite-container">
+
+      <!-- Card 1: Convite Principal com Retângulo Floral + Coroa na Foto -->
+      <article class="ornate-card painel-florido">
+        <div class="double-border"></div>
+
+        <!-- Retângulo completo de flores contornando toda a folha branca -->
+        <img src="assets/images/retangulo-de-flores.png" alt="" class="painel-completo-flores" aria-hidden="true" />
+
+        <div class="painel-conteudo">
+          <p class="small-caps">Com a bênção de seus pais</p>
+          <h2 class="couple-names">Mayara &amp; Alexandre</h2>
+          <p class="invite-phrase">convidam você para celebrar a união de suas vidas.</p>
+
+          <!-- Coroa de flores ao redor do círculo da foto -->
+          <div class="couple-photo-wrap foto-florida">
+            <img src="assets/images/coroa-de-flores.png" alt="" class="coroa-flores" aria-hidden="true" />
+            <img
+              src="assets/images/foto-casal.jpeg"
+              alt="Foto dos noivos Mayara e Alexandre"
+              class="couple-photo"
+            />
+          </div>
+
+          <div class="divider-gold">✦</div>
+
+          <div class="countdown" id="countdown">
+            <div class="count-item"><span id="cd-days">00</span><small>Dias</small></div>
+            <div class="count-item"><span id="cd-hours">00</span><small>Horas</small></div>
+            <div class="count-item"><span id="cd-mins">00</span><small>Min</small></div>
+            <div class="count-item"><span id="cd-secs">00</span><small>Seg</small></div>
+          </div>
+
+          <div class="details-box">
+            <p><strong>Data:</strong> <span id="display-date">27 de Novembro de 2027</span></p>
+            <p><strong>Horário:</strong> <span id="display-time">18h00</span></p>
+            <p><strong>Local:</strong> <span id="display-location">Cristal Garden - Estrada da Cachamorra, 1964, Rio de Janeiro, RJ, 23040-150</span></p>
+            <p class="guidance"><em id="display-guidance">Traje: Esporte fino / Social. Pedimos pontualidade para aproveitarmos cada momento juntos.</em></p>
+          </div>
+
+          <div class="map-buttons">
+            <a
+              id="display-map-link"
+              href="https://www.google.com/maps/search/?api=1&query=Cristal+Garden+Estrada+da+Cachamorra+1964+Campo+Grande+Rio+de+Janeiro"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="secondary-btn"
+            >
+              📍 Abrir no Google Maps
+            </a>
+            <a
+              id="display-waze-link"
+              href="https://waze.com/ul?q=Cristal+Garden+Estrada+da+Cachamorra+1964+Campo+Grande+RJ&navigate=yes"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="secondary-btn"
+            >
+              🚗 Abrir no Waze
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Seção Exclusiva (só aparece se o link do convidado tiver ?papel=...) -->
+      <section id="role-section" class="ornate-card hidden">
+        <div class="double-border"></div>
+        <span class="vip-tag" id="role-badge">Seção Exclusiva</span>
+        <h3 class="section-title" id="role-title">Seu Papel no Grande Dia</h3>
+        <p class="invite-phrase" id="role-intro"></p>
+
+        <div id="role-photo-wrap" class="attire-photo-wrap">
+          <img
+            src=""
+            alt="Referência de cores e trajes para o grande dia"
+            class="attire-reference-img"
+          />
+        </div>
+
+        <div id="role-palette" class="palette-row"></div>
+        <div id="role-details" class="attire-grid"></div>
+      </section>
+
+      <!-- Card 3: Confirmação de Presença -->
+      <section class="ornate-card">
+        <div class="double-border"></div>
+        <h3 class="section-title">Confirmação de Presença</h3>
+        <p class="invite-phrase">Este convite é individual e intransferível (não permite acompanhante).</p>
+
+        <form id="rsvp-form" class="rsvp-form">
+          <label for="rsvp-name">Preencha seu nome completo para identificação</label>
+          <input type="text" id="rsvp-name" placeholder="Digite seu nome completo" required />
+
+          <div class="rsvp-buttons">
+            <button type="button" id="btn-confirm-yes" class="cta-btn">Confirmo presença</button>
+            <button type="button" id="btn-confirm-no" class="secondary-btn">Não poderei comparecer</button>
+          </div>
+        </form>
+        <p id="rsvp-feedback" class="feedback-msg"></p>
+      </section>
+
+      <!-- Card 4: Lista de Presentes (liberada apenas após confirmação de presença) -->
+      <section id="gifts-section" class="ornate-card hidden">
+        <div class="double-border"></div>
+        <h3 class="section-title">Lista de Presentes</h3>
+        <p class="invite-phrase">
+          Sua presença é o nosso maior presente. Caso deseje nos abençoar com um mimo, reserve um item abaixo.
+          <br />
+          <strong>Cores dos itens para a casa:</strong> preto ou rosa, podendo variar até cinza.
+        </p>
+        <div id="gifts-list" class="gifts-grid"></div>
+      </section>
+
+      <div class="back-wrap">
+        <button id="back-to-cover" class="link-btn" type="button">← Voltar para a capa</button>
+        <span class="footer-sep">•</span>
+        <button id="open-admin-link" class="link-btn subtle-link" type="button">Área dos Noivos</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- TELA 3: ÁREA DOS NOIVOS -->
+  <section id="admin-screen" class="screen hidden">
+    <div class="invite-container admin-container">
+
+      <div id="admin-login-box" class="ornate-card">
+        <div class="double-border"></div>
+        <span class="vip-tag">Acesso Restrito</span>
+        <h2 class="section-title">Área dos Noivos</h2>
+        <p class="invite-phrase">Digite a senha para acessar o painel.</p>
+        <form id="admin-login-form" class="admin-form">
+          <input type="password" id="admin-password" placeholder="Digite a senha" required />
+          <button type="submit" class="cta-btn">Entrar</button>
+        </form>
+        <p id="admin-login-error" class="feedback-msg error"></p>
+        <div class="back-wrap">
+          <button id="admin-back-invite" class="link-btn" type="button">← Voltar para o convite</button>
+        </div>
+      </div>
+
+      <!-- Espaçamento garantido diretamente na div -->
+      <div id="admin-dashboard" class="hidden" style="display:flex; flex-direction:column; gap:24px; width:100%;">
+        <div class="ornate-card">
+          <div class="double-border"></div>
+          <div class="admin-header">
+            <div>
+              <span class="vip-tag">Painel Administrativo</span>
+              <h2 class="section-title" style="margin-bottom:0;">Mayara &amp; Alexandre</h2>
+            </div>
+            <button id="admin-logout" class="secondary-btn small-btn" type="button">Sair</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box"><strong id="stat-total">0</strong><span>Convidados</span></div>
+            <div class="stat-box"><strong id="stat-yes">0</strong><span>Confirmados</span></div>
+            <div class="stat-box"><strong id="stat-no">0</strong><span>Ausentes</span></div>
+            <div class="stat-box"><strong id="stat-gifts">0</strong><span>Reservas de Presentes</span></div>
+          </div>
+        </div>
+
+        <div class="ornate-card">
+          <div class="double-border"></div>
+          <h3 class="section-title">Informações &amp; Horários do Evento</h3>
+          <p class="invite-phrase">Altere data, horário, local e orientações aqui.</p>
+          <form id="event-settings-form" class="admin-form settings-form">
+            <label for="cfg-date-iso">Data para a contagem regressiva</label>
+            <input type="datetime-local" id="cfg-date-iso" required />
+
+            <label for="cfg-date-text">Data exibida no convite</label>
+            <input type="text" id="cfg-date-text" required />
+
+            <label for="cfg-time">Horário</label>
+            <input type="text" id="cfg-time" required />
+
+            <label for="cfg-location">Local / Endereço</label>
+            <input type="text" id="cfg-location" required />
+
+            <label for="cfg-guidance">Orientações gerais / Traje</label>
+            <textarea id="cfg-guidance" rows="2"></textarea>
+
+            <button type="submit" class="cta-btn small-btn">Salvar alterações</button>
+            <p id="settings-feedback" class="feedback-msg"></p>
+          </form>
+        </div>
+
+        <div class="ornate-card">
+          <div class="double-border"></div>
+          <h3 class="section-title">Cadastrar Convidado</h3>
+          <p class="invite-phrase">Escolha o papel para gerar o link exclusivo (ex.: Padrinhos só veem a seção de Padrinhos).</p>
+          <form id="add-guest-form" class="admin-form inline-form">
+            <input type="text" id="new-guest-name" placeholder="Nome completo do convidado" required />
+            <select id="new-guest-role" class="role-select">
+              <option value="convidado">Convidado comum</option>
+              <option value="padrinho">Padrinho / Madrinha</option>
+              <option value="pais">Pai / Mãe</option>
+              <option value="daminha">Daminha / Pajem</option>
+              <option value="alianca">Entrada das Alianças</option>
+            </select>
+            <button type="submit" class="cta-btn small-btn">Adicionar</button>
+          </form>
+        </div>
+
+        <div class="ornate-card">
+          <div class="double-border"></div>
+          <h3 class="section-title">Convidados &amp; Links Exclusivos</h3>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Nome</th>
+                  <th>Papel</th>
+                  <th>Status RSVP</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="admin-guests-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ornate-card">
+          <div class="double-border"></div>
+          <h3 class="section-title">Controle de Presentes</h3>
+          <p class="invite-phrase">Defina quantas vezes cada presente pode ser reservado e remova reservas se precisar.</p>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Presente</th>
+                  <th>Limite</th>
+                  <th>Reservas</th>
+                  <th>Quem reservou</th>
+                </tr>
+              </thead>
+              <tbody id="admin-gifts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Pop-up de aviso de confirmação -->
+  <div id="rsvp-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="ornate-card modal-card">
+      <div class="double-border"></div>
+      <span class="vip-tag">Aviso Importante</span>
+      <h3 class="section-title">Confirmação de Presença</h3>
+      <p id="rsvp-modal-text" class="invite-phrase">
+        Para liberar a lista de presentes, primeiro confirme sua presença informando seu nome completo.<br /><br />
+        Caso não possa comparecer, pedimos que nos avise <strong>até no máximo dia 30 de junho</strong>.
+      </p>
+      <button id="rsvp-modal-close" class="cta-btn small-btn" type="button">Entendi</button>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
